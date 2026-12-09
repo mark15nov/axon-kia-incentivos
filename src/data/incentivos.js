@@ -56,6 +56,12 @@ export const incentivos = [
     dealers: 3, aclaraciones: 6, estatus: 'activo', flujo: 'kiaFidelity'
   },
   {
+    id: 'recovery', clave: 'RP', nombre: 'Recovery Plan', icon: 'Refresh',
+    desc: 'Pago trimestral por VIN: provisión × % aplicado (100% / 150% por volumen y retail) menos lo ya pagado por Margen Variable, con boleto de entrada WS/MOS y MS/ranking.',
+    fuente: 'Layout Recovery · Ventas · Urban Science', presupuesto: 15217823, ejecutado: 2429795,
+    dealers: 22, aclaraciones: 0, estatus: 'activo', flujo: 'recoveryPlan'
+  },
+  {
     id: 'cashback', clave: 'CB', nombre: 'Cashback', icon: 'Cash',
     desc: 'Bono en efectivo al cliente sobre unidades seleccionadas; KIA subvenciona el monto por VIN durante el periodo.',
     fuente: 'SAP · Dealers', presupuesto: 1980000, ejecutado: 660000,

@@ -8,10 +8,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/margen-variable/*.test.js tests/kia-fidelity/*.test.js",
+    "test": "node --test tests/margen-variable/*.test.js tests/kia-fidelity/*.test.js tests/recovery-plan/*.test.js",
     "mv:demo": "node scripts/construir-demo-mv.mjs",
     "mv:correr": "node scripts/correr-mv.mjs",
-    "fidelity:correr": "node scripts/correr-fidelity.mjs public/demo/fidelity"
+    "fidelity:correr": "node scripts/correr-fidelity.mjs public/demo/fidelity",
+    "recovery:correr": "node scripts/correr-recovery.mjs public/demo/recovery"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

@@ -21,6 +21,8 @@ export const KPIS = {
   fleetclaim:  { pagado: 165000, porPagar: 120000, rechazado: 62000,  quick: 'Rechazo y backlog altos; órdenes de compra sin validar.' },
   // Kia Fidelity · simulado sep-2026: a pagar 351,230; retenido por aclarar 65,597; ajustes 28,358.
   kiafidelity: { pagado: 351230, porPagar: 65597, rechazado: 28358, quick: 'Sep-26: 30 contratos, 2 ajustados y 6 retenidos; 6 VIN con débito a dealers.' },
+  // Recovery Plan · Q1 2026 simulado: 510 VIN con pago en 22 dealers, sin IVA.
+  recovery:    { pagado: 2429795, porPagar: 0, rechazado: 0, quick: 'Q1-26: 510 de 3,647 VIN con pago en 22 dealers; reproduce el resultado esperado (49/49 casos).' },
   cashback:    { pagado: 455000, porPagar: 260000, rechazado: 135000, quick: 'Rechazo alto por VIN fuera de periodo; pago rezagado.' },
   feria:       { pagado: 890000, porPagar: 420000, rechazado: 130000, quick: 'Volumen alto; ejecución conforme al evento.' },
   bonoventas:  { pagado: 120000, porPagar: 90000,  rechazado: 55000,  quick: 'Rechazo elevado por VQM; requiere revisión.' }

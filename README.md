@@ -139,3 +139,29 @@ npm run fidelity:correr -- --detalle          # corre el motor con los SIMULADO 
 ```
 
 Prueba de aceptación: con los archivos SIMULADO el motor detecta los 30 casos de "Casos plantados" (`tests/kia-fidelity/`).
+
+## Recovery Plan (incentivo activo)
+
+Incentivo trimestral por VIN: **pago = Provisión × máx(% aplicado − VM pagado ÷ Provisión, 0)**. Nunca es negativo.
+
+- **Métricas del dealer en el Q** (Sold Dealer): ventas total y retail de los modelos de volumen contra MOU; WS Q = Σ unidades ÷ Σ objetivos; MOS Q = promedio de los 3 meses; MS y ranking de `LY_MS_RANKING` (Urban Science se cruza como control).
+- **Condiciones**: boleto de entrada (WS Q ≥ 90% o MOS Q ≥ 2.0), modelo que paga (SELTOS, SONET, EV6) y MS > 12% con ranking 1 o 2 solo cuando WS Q ≥ 90% y volumen < 100%.
+- **Porcentaje**: 150% si volumen ≥ 110% y retail ≥ 100%; 100% si volumen ≥ 100%; si no, 0. Tope de 100% para SONET, Flotas y Auto Demo.
+- **Por revisar**: VIN sin venta, LSC sin clave de modelo, sin renglón de VM o provisión ≤ 0. No se paga y se explica el motivo.
+- Curtailment se carga y se marca por VIN, pero no entra al cálculo.
+
+Todos los umbrales, listas de modelos, IVA y tipo de cambio vienen de la hoja `PARAMETROS` del layout y se pueden cambiar en pantalla (paso 1) sin tocar código.
+
+| Ruta | Qué hace |
+|------|----------|
+| `src/incentivos/recovery-plan/motor/` | Lectura de layouts, parámetros, motor de reglas y prueba de aceptación (JS puro) |
+| `src/incentivos/recovery-plan/excel/reporteRecovery.js` | Excel formulado: RESUMEN, RAZON_SOCIAL, PAGO_DEALER, TABLA_BC, DEALER_Q, DETALLE_VIN, PARAMETROS, REGLAS |
+| `src/incentivos/recovery-plan/ui/` | Flujo de 5 pasos: parámetros, carga, dealers, detalle por VIN, resumen y pago |
+| `public/demo/recovery/` | Los 4 archivos SIMULADO de Q1 2026 |
+
+```bash
+npm run recovery:correr   # corre el motor con los simulados y compara contra el resultado esperado
+npm test                  # incluye tests/recovery-plan
+```
+
+Con los simulados de Q1 2026 reproduce el resultado esperado: 3,647 VIN con provisión, 510 con pago, 22 dealers, $2,429,794.81 sin IVA y 49/49 casos plantados (tolerancia $0.01 por VIN).
